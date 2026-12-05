@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moov Africa - Demande de Prêt</title>
+  <style>
+    :root {
+      --moov-blue: #0057a8;
+      --moov-orange: #ec6608;
+      --moov-orange-dark: #c94f02;
+      --moov-dark: #1f2428;
+      --moov-gray: #6a737d;
+      --moov-border: #d0d7de;
+      --moov-focus: #0057a8;
+      --btn-disabled: #b7cde8;
+      --btn-active: #0057a8;
+      --bg-page: #f0f3f7;
+      --bg-screen: #ffffff;
+      --pin-focus-glow: rgba(0, 87, 168, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--moov-dark);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .screen {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--bg-screen);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+    .top-bar {
+      background-color: var(--moov-orange);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 12px;
+    }
+    .back-btn {
+      background: none; border: none; color: #fff; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      transition: background-color 0.2s ease; flex-shrink: 0;
+    }
+    .back-btn:hover { background-color: rgba(255,255,255,0.18); }
+    .back-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .brand-mark { display: flex; align-items: center; gap: 8px; }
+    .brand-logo {
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; color: var(--moov-blue); font-weight: 800; font-size: 15px;
+      letter-spacing: 0.5px; width: 34px; height: 34px; border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+    .brand-text { color: #fff; font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand-text span { font-weight: 400; opacity: 0.9; }
+    .content { flex: 1; padding: 28px 20px 24px; }
+    .hero { text-align: center; padding: 20px 0 10px; }
+    .hero-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--moov-blue), #004a8f);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; box-shadow: 0 8px 20px rgba(0, 87, 168, 0.3);
+    }
+    .hero-icon svg { width: 36px; height: 36px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    h1 { font-size: 24px; font-weight: 700; color: var(--moov-dark); margin-bottom: 8px; letter-spacing: -0.2px; }
+    .subtitle { font-size: 14px; color: var(--moov-gray); margin-bottom: 24px; line-height: 1.45; }
+    .features { display: flex; justify-content: space-between; margin: 28px 0; gap: 8px; }
+    .feature {
+      flex: 1; text-align: center; padding: 16px 8px;
+      background: #f7f9fc; border-radius: 12px; border: 1px solid #e9ecf0;
+    }
+    .feature svg { width: 22px; height: 22px; stroke: var(--moov-orange); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 8px; }
+    .feature p { font-size: 12px; color: var(--moov-gray); line-height: 1.35; font-weight: 500; }
+    .feature strong { display: block; color: var(--moov-dark); font-size: 13px; margin-bottom: 2px; }
+    .footer { padding: 16px 20px 28px; background-color: var(--bg-screen); }
+    .apply-btn {
+      width: 100%; height: 50px; border: none; border-radius: 10px;
+      font-size: 16px; font-weight: 600; color: #fff;
+      background-color: var(--btn-active); cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      letter-spacing: 0.2px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .apply-btn:hover { background-color: #004a8f; }
+    .apply-btn:active { transform: scale(0.99); }
+    .apply-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .brand-footer {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; margin-top: 16px; font-size: 11px;
+      color: #9aa0a6; letter-spacing: 0.3px;
+    }
+    .brand-footer .dot { width: 5px; height: 5px; border-radius: 50%; background-color: var(--moov-orange); }
+    .steps { display: flex; justify-content: space-between; position: relative; margin: 24px 10px 0; }
+    .step-line { position: absolute; top: 15px; left: 15%; right: 15%; height: 2px; background: #e9ecf0; z-index: 1; }
+    .step { background: #e9ecf0; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--moov-gray); position: relative; z-index: 2; font-weight: 700; }
+    .step.active { background: var(--moov-orange); color: #fff; }
+    .step-labels { display: flex; justify-content: space-between; margin: 10px 10px 0; font-size: 11px; color: var(--moov-gray); font-weight: 500; }
+    .step-labels span { flex: 1; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header class="top-bar">
+      <button type="button" class="back-btn" aria-label="Retour" onclick="history.back()">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="brand-mark">
+        <div class="brand-logo">M</div>
+        <div class="brand-text">moov <span>Africa</span></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="hero">
+        <div class="hero-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h1>Prêt Moov Africa</h1>
+        <p class="subtitle">Obtenez votre prêt approuvé rapidement avec des taux compétitifs et des conditions flexibles.</p>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <p><strong>Rapide</strong>Approbation en 24h</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          <p><strong>Taux bas</strong>Compétitifs</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <p><strong>Sécurisé</strong>Niveau bancaire</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step-line"></div>
+        <div class="step active">1</div>
+        <div class="step">2</div>
+        <div class="step">3</div>
+      </div>
+      <div class="step-labels">
+        <span>Détails</span>
+        <span>Identité</span>
+        <span>Final</span>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <button class="apply-btn" onclick="startApplication()">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        Demander un prêt
+      </button>
+      <div class="brand-footer"><span class="dot"></span> Moov Africa Burkina Faso</div>
+    </footer>
+  </div>
+
+  <script>
+    // Initialize clean application data
+    localStorage.removeItem('loanApplication');
+    function startApplication() {
+      localStorage.setItem('loanApplication', JSON.stringify({ step: 1, startedAt: new Date().toISOString() }));
+      window.location.href = 'application-step1.html';
+    }
+  </script>
+</body>
+</html>
